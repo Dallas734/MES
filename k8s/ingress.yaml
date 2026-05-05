@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo6-ingress
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /api/balance
+            pathType: Prefix
+            backend:
+              service:
+                name: backend6-service
+                port:
+                  number: 5001
+          - path: /api/plants
+            pathType: Prefix
+            backend:
+              service:
+                name: backend-data-service-service
+                port:
+                  number: 5002
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend6-service
+                port:
+                  number: 80

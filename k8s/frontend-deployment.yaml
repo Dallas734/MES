@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend6
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend6
+  template:
+    metadata:
+      labels:
+        app: frontend6
+    spec:
+      containers:
+        - name: frontend6
+          image: frontend6
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5174

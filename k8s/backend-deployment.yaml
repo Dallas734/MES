@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend6
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend6
+  template:
+    metadata:
+      labels:
+        app: backend6
+    spec:
+      containers:
+        - name: backend6
+          image: backend6
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5001
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:5001"
+            - name: CALC_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: backend6-config
+                  key: CALC_MODE
+          
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          
+          livenessProbe:
+            httpGet:
+              path: /api/health/live
+              port: 5001
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /api/health/ready
+              port: 5001
+            initialDelaySeconds: 3
+            periodSeconds: 5

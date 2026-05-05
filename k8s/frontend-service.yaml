@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend6-service
+spec:
+  selector:
+    app: frontend6
+  ports:
+    - port: 80
+      targetPort: 5174
+  type: ClusterIP
